@@ -10,6 +10,7 @@ what you actually install.
 | Package | What it does | |
 | --- | --- | --- |
 | [`queryspy`](https://github.com/sqla-native/queryspy) | N+1 and query-budget detection for SQLAlchemy 2.0, sync and async — lazy-load attribution down to the line of your code, a `fix:` suggestion you can paste, and a pytest gate (`--queryspy-strict`) | [readme](https://github.com/sqla-native/queryspy#readme) · [pypi](https://pypi.org/project/queryspy/) |
+| [`pytest-sqla`](https://github.com/sqla-native/pytest-sqla) | Per-test SQLAlchemy 2.x isolation for pytest, sync and async — every test's session rolls back even when your code commits, and a commit that escapes fails the test that made it | [readme](https://github.com/sqla-native/pytest-sqla#readme) · [pypi](https://pypi.org/project/pytest-sqla/) |
 
 More is planned. Nothing is announced until it ships.
 
@@ -19,7 +20,9 @@ Django developers get `assertNumQueries`, `nplusone`, and the Debug Toolbar.
 SQLAlchemy developers get told to write their own event listener. The tools that
 did exist have aged out: `nplusone` last shipped in 2018 and predates SQLAlchemy
 2.0 entirely, `sqltap` in 2019. Meanwhile FastAPI plus async SQLAlchemy became
-the default modern Python backend, with effectively no tooling of its own.
+the default modern Python backend, with effectively no tooling of its own. Tests
+have the same gap: the most-installed per-test rollback plugin last shipped in
+2021 and fails before its first test on pytest-asyncio 1.x.
 
 ## Principles
 
