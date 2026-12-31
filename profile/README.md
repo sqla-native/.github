@@ -26,12 +26,13 @@ have the same gap: the most-installed per-test rollback plugin last shipped in
 
 ## Principles
 
-- **Public API only.** No monkeypatching of SQLAlchemy internals — that is
-  precisely why the previous generation of these tools stopped working instead
-  of being ported.
-- **A false positive is worse than a missed detection.** A tool that flags
-  correct code gets uninstalled the same day. False-positive suites are release
-  gates here, weighted equally with detection.
+- **Public API first.** Relying on SQLAlchemy internals is why the previous
+  generation of these tools stopped working instead of being ported. `queryspy`
+  has [one opt-in exception](https://github.com/sqla-native/queryspy/blob/main/docs/design.md#the-one-patch),
+  for the checks no event can support, and puts everything back afterwards.
+- **False alarms on correct code block a release.** A tool that flags correct
+  code gets uninstalled the same day. False-positive suites are release gates
+  here, weighted equally with detection.
 - **Measure, don't assume.** Behaviour claims in these repos are backed by
   scripts that were actually run against a real session, not by reading docs.
 - **Minimal dependencies.** Every package declares the smallest runtime closure
